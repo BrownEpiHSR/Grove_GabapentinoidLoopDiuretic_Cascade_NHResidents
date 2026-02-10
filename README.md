@@ -12,15 +12,20 @@ In this study, eligible residents are individuals initiating a gabapentinoid. Th
 
 A 12-week grace period is used to allow loop diuretic initiation while avoiding immortal time bias.
 
-### To emulate randomization:
+### Clone–Censor–Weight Design
 
-* Each eligible resident is cloned and assigned to both strategies.
-* Clones are artificially censored when their observed treatment trajectory deviates from the assigned strategy or when gabapentinoid therapy is discontinued or switched during the grace period.
-* Inverse probability weights are used to account for selection bias induced by artificial censoring and for time-varying confounding.
-* Outcome models estimate cumulative incidence of death under each treatment strategy.
-* Bootstrap resampling is used to obtain confidence intervals.
+The analysis follows three core steps:
 
-### Follow-up begins at gabapentinoid initiation and ends at the earliest of:
+1. Cloning
+Each eligible resident is duplicated (cloned) and assigned to both treatment strategies at baseline. At the start of follow-up, both clones are identical and contribute person-time under their assigned strategy.
+
+2. Artificial Censoring
+Clones are artificially censored when their observed treatment trajectory deviates from the assigned strategy. Deviations include:
+* Initiating a loop diuretic within the grace period when assigned to the non-exposed strategy.
+* Failing to initiate a loop diuretic within the grace period when assigned to the exposed strategy.
+* Discontinuation or switching of gabapentinoid therapy during the grace period, when continued use is required under both strategies.
+* 
+Follow-up for each clone ends at the earliest of:
 * Death
 * Deviation from assigned strategy
 * Hospice
@@ -28,3 +33,23 @@ A 12-week grace period is used to allow loop diuretic initiation while avoiding 
 * Drug Observable Nursing Home time end
 * Study end date (December 31, 2022)
 * End of followup time
+
+3. Weighting
+
+Artificial censoring may introduce selection bias. To account for this, outcome models are weighted by the inverse probability of remaining uncensored, estimated using measured baseline and time-varying covariates. These weights allow estimation of outcome risks that approximate those expected under sustained adherence to each strategy.
+
+### Outcome
+The primary outcome is all-cause mortality. Deaths are counted only if they occur before censoring or administrative end of follow-up.
+
+### Statistical Inference
+Risk estimates and confidence intervals are obtained using bootstrap resampling in R.
+
+### Data Structure
+The analytic dataset is a weekly panel dataset in which each eligible resident is duplicated into two clones corresponding to the two treatment strategies.
+
+### Data Structure
+
+Included both set of cloned assigned and unassigned
+Person weekly panel dataset
+Contains treatment strategy indicator (Assign)
+Contains baseline and time varying covariates
