@@ -36,7 +36,7 @@ Follow-up for each clone ends at the earliest of:
 
 3. Weighting
 
-Artificial censoring may introduce selection bias. To account for this, outcome models are weighted by the inverse probability of remaining uncensored, estimated using measured baseline and time-varying covariates. These weights allow estimation of outcome risks that approximate those expected under sustained adherence to each strategy.
+Outcome models are weighted by the inverse probability of remaining uncensored, estimated using measured baseline and time-varying covariates. These weights allow estimation of outcome risks that approximate those expected under sustained adherence to each strategy.
 
 ### Outcome
 The primary outcome is all-cause mortality. Deaths are counted only if they occur before censoring or administrative end of follow-up.
