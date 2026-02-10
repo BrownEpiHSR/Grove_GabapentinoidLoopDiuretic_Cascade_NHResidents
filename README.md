@@ -30,7 +30,7 @@ Follow-up for each clone ends at the earliest of:
 * Deviation from assigned strategy
 * Hospice
 * Enrollment end
-* Drug Observable Nursing Home time end
+* Drug observable nursing home time end
 * Study end date (December 31, 2022)
 * End of followup time
 
