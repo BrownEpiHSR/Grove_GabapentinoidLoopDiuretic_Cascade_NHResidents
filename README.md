@@ -50,6 +50,9 @@ The analytic dataset is a weekly panel dataset in which each eligible resident i
 ### Data Structure
 
 Included both set of cloned assigned and unassigned
+
 Person weekly panel dataset
+
 Contains treatment strategy indicator (Assign)
+
 Contains baseline and time varying covariates
