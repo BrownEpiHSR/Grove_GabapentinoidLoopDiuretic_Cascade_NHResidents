@@ -46,9 +46,6 @@ Risk estimates and confidence intervals are obtained using bootstrap resampling 
 
 ### Data Structure
 The analytic dataset is a weekly panel dataset in which each eligible resident is duplicated into two clones corresponding to the two treatment strategies.
-
-### Data Structure
-
 * Included both set of cloned assigned and unassigned
 * Person weekly panel dataset
 * Contains treatment strategy indicator (Assign)
