@@ -39,8 +39,7 @@ Follow-up for each clone ends at the earliest of:
 Outcome models are weighted by the inverse probability of remaining uncensored, estimated using measured baseline and time-varying covariates. These weights allow estimation of outcome risks that approximate those expected under sustained adherence to each strategy.
 
 ### Outcome
-The primary outcome is all-cause mortality. Deaths are counted if they occur before censoring or administrative end of follow-up.
-
+The primary outcome is all-cause mortality. Deaths are counted if they occur before censoring.
 ### Statistical Inference
 Risk estimates and confidence intervals are obtained using bootstrap resampling in R.
 
