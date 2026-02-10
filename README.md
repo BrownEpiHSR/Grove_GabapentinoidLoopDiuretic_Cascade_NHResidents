@@ -23,7 +23,7 @@ Each eligible resident is duplicated (cloned) and assigned to both treatment str
 Clones are artificially censored when their observed treatment trajectory deviates from the assigned strategy. Deviations include:
 * Initiating a loop diuretic within the grace period when assigned to the non-exposed strategy.
 * Failing to initiate a loop diuretic within the grace period when assigned to the exposed strategy.
-* Discontinuation or switching of gabapentinoid therapy during the grace period, when continued use is required under both strategies.
+* Discontinuation or switching of gabapentinoid during the grace period, when continued use is required under both strategies.
 * 
 Follow-up for each clone ends at the earliest of:
 * Death
