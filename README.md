@@ -48,8 +48,8 @@ Under this strategy, censoring due to end of the NH episode occurs if the episod
 
 Outcome models are weighted by the inverse probability of remaining uncensored, estimated using measured baseline and time-varying covariates. 
 Generated inverse probability weights that account for 2 types of censoring: 
-* 1) artificial censoring due to deviation from the assigned treatment strategy (as part of the clone-censor-weight approach), and
-* 2) censoring due to the end of the nursing home episode, which was the most common form of natural censoring in our study
+* 1) Artificial censoring due to deviation from the assigned treatment strategy (as part of the clone-censor-weight approach), and
+* 2) Censoring due to the end of the nursing home episode, which was the most common form of natural censoring in our study
 These weights allow estimation of outcome risks that approximate those expected under sustained adherence to each strategy.
 
 ### Outcome
