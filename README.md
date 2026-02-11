@@ -43,6 +43,7 @@ Outcome models are weighted by the inverse probability of remaining uncensored, 
 Generated inverse probability weights that account for 2 types of censoring: 
 * 1) Artificial censoring due to deviation from the assigned treatment strategy (as part of the clone-censor-weight approach), and
 * 2) Censoring due to the end of the nursing home episode, which was the most common form of natural censoring in our study
+     
 These weights allow estimation of outcome risks that approximate those expected under sustained adherence to each strategy.
 
 ### Outcome
