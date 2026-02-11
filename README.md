@@ -24,20 +24,13 @@ Clones are artificially censored when their observed treatment trajectory deviat
 * Initiating a loop diuretic within the grace period when assigned to the non-exposed strategy.
 * Failing to initiate a loop diuretic within the grace period when assigned to the exposed strategy.
 * Discontinuation or switching of gabapentinoid during the grace period, when continued use is required under both strategies.
-  
-Follow-up for each clone ends at the earliest of:
-* Death
-* Deviation from assigned strategy
-* Hospice
-* Enrollment end
-* Drug observable nursing home time end
-* Study end date (December 31, 2022)
-* End of followup time
 
 3. Durg Observable Nurisng Home Time (DONH) Censoring
 Inverse probability weighting is also used to account for informative censoring due to the end of the drug-observable nursing home (NH) episode.
-Under this strategy, censoring due to end of the NH episode occurs if the episode ends at any point during follow-up. Follow-up for each clone ends at the earliest of: 
+
+Follow-up for each clone ends at the earliest of:
 * Death
+* Deviation from assigned strategy
 * Hospice
 * Enrollment end
 * Drug observable nursing home time end
