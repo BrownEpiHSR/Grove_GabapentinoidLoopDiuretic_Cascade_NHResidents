@@ -35,9 +35,16 @@ Follow-up for each clone ends at the earliest of:
 * End of followup time
 
 3. Durg Observable Nurisng Home Time (DONH) Censoring
+Inverse probability weighting is also used to account for informative censoring due to the end of the drug-observable nursing home (NH) episode.
+Under this strategy, censoring due to end of the NH episode occurs if the episode ends at any point during follow-up. Follow-up for each clone ends at the earliest of: 
+* Death
+* Hospice
+* Enrollment end
+* Drug observable nursing home time end
+* Study end date (December 31, 2022)
+* End of followup time
 
-
-4. Weighting
+5. Weighting
 
 Outcome models are weighted by the inverse probability of remaining uncensored, estimated using measured baseline and time-varying covariates. 
 Generated inverse probability weights that account for 2 types of censoring: 
