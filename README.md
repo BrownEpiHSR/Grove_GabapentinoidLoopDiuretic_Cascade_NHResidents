@@ -44,7 +44,7 @@ Under this strategy, censoring due to end of the NH episode occurs if the episod
 * Study end date (December 31, 2022)
 * End of followup time
 
-5. Weighting
+4. Weighting
 
 Outcome models are weighted by the inverse probability of remaining uncensored, estimated using measured baseline and time-varying covariates. 
 Generated inverse probability weights that account for 2 types of censoring: 
