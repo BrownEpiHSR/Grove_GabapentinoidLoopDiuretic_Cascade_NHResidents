@@ -17,8 +17,7 @@ library(data.table)
 library(haven)
 library(here())
 
-# Use the here package to create a reproducible file path.
-# It constructs a path pointing to the R path:
+# Use the here package to create a reproducible file path. It constructs a path pointing to the R path:
 here('src', 'setup.R')
 cat('loading canon packages....')
 
@@ -52,8 +51,7 @@ cat('Done', '\n')
 ## Bootstrap / parallel setup (CCW analysis)
 ## ------------------------------------------------------------------
 
-# Allow large objects (e.g., data, model objects, weight models) to be
-# exported to parallel workers when using the 'future' framework.
+# Allow large objects (e.g., data, model objects, weight models) to be exported to parallel workers when using the 'future' framework.
 options(future.globals.maxSize = +Inf) 
 
 grid.draw.ggsurvplot = function(x) {
@@ -73,12 +71,10 @@ d_output = list(runtime = Sys.time(),
 # the same results if the analysis is rerun.
 set.seed(d_output$runplan$seed)
 
-
 # Read the analytic dataset containing cloned observations, censoring dates, treatment assignment, and outcome information.
 # The dataset was previously constructed in SAS and is imported here for bootstrap analysis and outcome modeling in R.
 
-outcome_data <- read_sas("P:/casca/rj/rj/Updated_data_2013_2022/Aim3_Lexie/Lexie_data_shared/Death/Both_assign_death_final.sas7bdat",  
-                          NULL)
+outcome_data <- read_sas("data path/Both_assign_death_final.sas7bdat", NULL)
 
 # Display the frequency distribution of DONH_cens.
 # This variable indicates whether follow-up ended due to the end of the nursing home stay.
@@ -104,7 +100,7 @@ art_cens_0 <- outcome_data %>%
 #   artificial_cens = 1 if the clone is artificially censored in/at the interval due to strategy deviation 
 
 # Key features:
-# - poly(t_intrv, 2, raw=TRUE): flexible (quadratic) time trend in censoring risk
+# - poly(t_intrv, 2, raw=TRUE): (quadratic) time trend in censoring risk
 # - across the 12-week grace period.
 # - Baseline demographics and time-varying covariates included to adjust for predictors of artificial censoring 
 d_glm_wt0 = glm(artificial_cens ~ poly(t_intrv, 2, raw=T) + as.factor(hkrtrace) + as.factor(hksex) + as.factor(calander_year) + as.factor(pain) + 
