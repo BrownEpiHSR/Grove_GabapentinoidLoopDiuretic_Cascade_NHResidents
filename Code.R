@@ -97,7 +97,7 @@ art_cens_0 <- outcome_data %>%
 # Each clone is weighted by the inverse probability of remaining uncensored up to that interval under the assigned strategy.
 
 # Outcome:
-#   artificial_cens = 1 if the clone is artificially censored in/at the interval due to strategy deviation 
+#   artificial_cens = 1 if the clone is artificially censored in the interval due to strategy deviation 
 
 # Key features:
 # - poly(t_intrv, 2, raw=TRUE): (quadratic) time trend in censoring risk
@@ -127,8 +127,7 @@ summary_out<- summary (d_glm_wt0)
 coef_df <- as.data.frame((summary_out$coefficients))
 
 # Save the coefficient table to a CSV file 
-write.csv(coef_df,file='P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/odds_ratio_assign0_artiticial_censor.csv', row.names=TRUE)
-
+write.csv(coef_df,file='path/odds_ratio_assign0_artiticial_censor.csv', row.names=TRUE)
 
 ## calculate artificial censoring probabilities for assign = 1, intervals 1-12
 
@@ -181,8 +180,7 @@ summary_out<- summary (d_glm_wt1)
 # Extract the regression coefficients table and convert it into a data frame for exporting or reporting
 coef_df_1 <- as.data.frame((summary_out$coefficients))
 
-
-write.csv(coef_df_1,file='P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/odds_ratio_assign1_artiticial_censor.csv', row.names=TRUE)
+write.csv(coef_df_1,file='path/TV_adjusted/odds_ratio_assign1_artiticial_censor.csv', row.names=TRUE)
 
 # Combine the two datasets containing predicted probabilities of artificial censoring for each treatment strategy.
 
@@ -203,7 +201,7 @@ art_cens_both <- rbind(art_cens_0,
 #   - assign        : treatment strategy
 #   - pr_art_cens   : predicted probability of artificial censoring
 
-# The join is performed by resident ID, interval, and assigned strategy to ensure that each person-interval receives the correct predicted
+# The join is performed by ID, interval, and assigned strategy to ensure that each person-interval receives the correct predicted
 # censoring probability from the strategy-specific model.
 
 outcome_data_join = left_join(outcome_data,
@@ -295,7 +293,7 @@ boxplot(
 
 dev.off()
 
-# Save a PNG graphics device to save a plot of cumulative inverse-probability-of-censoring weights (IPCW) for clones assigned
+# Save a PNG graphics to save a plot of cumulative inverse-probability-of-censoring weights (IPCW) for clones assigned
 # to the non-exposed strategy (assign = 0).
 
 png(
@@ -321,7 +319,7 @@ boxplot(
 
 dev.off()
 
-# Save a PNG graphics device to save a plot of cumulative inverse-probability-of-censoring weights (IPCW) for clones assigned
+# Save a PNG graphics to save a plot of cumulative inverse-probability-of-censoring weights (IPCW) for clones assigned
 # to the non-exposed strategy (assign = 1).
 png(
   filename = "P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/boxplot_assign1_art_cens.png",
@@ -397,7 +395,7 @@ summary_out<- summary (d_glm_wt2)
 coef_df <- as.data.frame((summary_out$coefficients))
 
 # Save the coefficient table to a CSV file 
-write.csv(coef_df,file='P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/odds_ratio_assign0_DONH_censor.csv', row.names=TRUE)
+write.csv(coef_df,file='path/odds_ratio_assign0_DONH_censor.csv', row.names=TRUE)
 
 ## ------------------------------------------------------------------
 ## Step: Estimate nursing home (DONH) censoring probabilities
@@ -443,7 +441,7 @@ summary_out<- summary (d_glm_wt3)
 coef_df <- as.data.frame((summary_out$coefficients))
 
 # Save the coefficient table to a CSV file 
-write.csv(coef_df,file='P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/odds_ratio_assign1_DONH_censor.csv', row.names=TRUE)
+write.csv(coef_df,file='path/odds_ratio_assign1_DONH_censor.csv', row.names=TRUE)
 
 # Combine the datasets containing predicted probabilities of DONH censoring for both treatment strategies.
 
@@ -523,7 +521,7 @@ outcome_data_final %>%
 
 # Save a PNG graphics to save a plot of cumulative inverse-probability-of-censoring weights for DONH censoring.
 png(
-  filename = "P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/boxplot_overall_DONH_cens1.png",
+  filename = "path/TV_adjusted/boxplot_overall_DONH_cens1.png",
   width    = 800,    # in pixels
   height   = 600,    # in pixels
   res      = 100     # resolution in ppi
@@ -549,7 +547,7 @@ dev.off()
 # Save a PNG graphics to save a plot of cumulative inverse-probability-of-censoring weights (IPCW) for DONH
 # censoring among clones assigned to strategy 0 (assign = 0).
 png(
-  filename = "P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/boxplot_assign0_DONH_cens.png",
+  filename = "path/boxplot_assign0_DONH_cens.png",
   width    = 800,    # in pixels
   height   = 600,    # in pixels
   res      = 100     # resolution in ppi
@@ -574,7 +572,7 @@ dev.off()
 # Save a PNG graphics to save a plot of cumulative inverse-probability-of-censoring weights (IPCW) for DONH
 # censoring among clones assigned to strategy 1 (assign = 1).
 png(
-  filename = "P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/boxplot_assign1_DONH_cens.png",
+  filename = "path/boxplot_assign1_DONH_cens.png",
   width    = 800,    # in pixels
   height   = 600,    # in pixels
   res      = 100     # resolution in ppi
@@ -604,7 +602,6 @@ dev.off()
 
 # The final weight represents the inverse probability that a clone remains uncensored due to BOTH censoring processes up to each interval.
 outcome_data_final$ipw = outcome_data_final$art_cens_ipw * outcome_data_final$donh_cens_ipw
-
 
 # ------------------------------------------------------------------------------
 # Weight diagnostics: FINAL combined IPCW (artificial censoring × DONH censoring)
@@ -640,7 +637,7 @@ outcome_data_final %>%
 
 # Save a PNG graphics to save a plot of the final combined inverse-probability weights (IPW).
 png(
-  filename = "P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/boxplot_overall_combined_IPW1.png",
+  filename = "path/boxplot_overall_combined_IPW1.png",
   width    = 800,    # in pixels
   height   = 600,    # in pixels
   res      = 100     # resolution in ppi
@@ -665,7 +662,7 @@ dev.off()
 # Save a PNG graphics to save a plot of the final combined inverse-probability weights (IPW) for clones
 # assigned to strategy 0 (assign = 0).
 png(
-  filename = "P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/boxplot_assign0_combined_IPW.png",
+  filename = "path/boxplot_assign0_combined_IPW.png",
   width    = 800,    # in pixels
   height   = 600,    # in pixels
   res      = 100     # resolution in ppi
@@ -690,7 +687,7 @@ dev.off()
 # Save a PNG graphics to save a plot of the final combined inverse-probability weights (IPW) for clones
 # assigned to strategy 1 (assign = 1).
 png(
-  filename = "P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/boxplot_assign1_combined_IPW.png",
+  filename = "path/boxplot_assign1_combined_IPW.png",
   width    = 800,    # in pixels
   height   = 600,    # in pixels
   res      = 100     # resolution in ppi
@@ -789,7 +786,7 @@ d_res1 = pred_prob_surv %>%
          cir = pr_ev_1 / pr_ev_0)
 
 # Save results to a CSV file for reporting, tables, or plotting.
-write.csv(d_res1,file='P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/d_res1_bl_TV_adjusted.csv', row.names=FALSE)
+write.csv(d_res1,file='path/d_res1_bl_TV_adjusted.csv', row.names=FALSE)
 
 # ------------------------------------------------------------------
 # Bootstrap setup (parallel + reproducibility)
@@ -942,7 +939,6 @@ d_fun_getplrwt = function(dta_outc, ...) {
   art_cens_dta[
     , `:=`(art_cens_ipw = cumprod(art_cens_wt))
     , by = list(BENE_ID_18900, assign)]
-  
   
   # --------------------------------------------------------------
   # Nursing home (DONH) censoring model (bootstrap replicate)
@@ -1176,7 +1172,7 @@ d_hist = d_surv %>%
 
 # Save a PNG graphics to save a histogram plot of bootstrap estimates
 png(
-  filename = "P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/bs_hist_rd.png",
+  filename = "path/TV_adjusted/bs_hist_rd.png",
   width    = 800,    # in pixels
   height   = 600,    # in pixels
   res      = 100     # resolution in ppi
@@ -1199,7 +1195,7 @@ dev.off()
 
 # Save a new PNG figure for the risk ratio histogram
 png(
-  filename = "P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/bs_hist_rr.png",
+  filename = "path/TV_adjusted/bs_hist_rr.png",
   width    = 800,    # in pixels
   height   = 600,    # in pixels
   res      = 100     # resolution in ppi
@@ -1238,5 +1234,5 @@ d_summ_surv1 = d_surv %>%
   bind_cols(select(d_res1, pr_ev_0, pr_ev_1, cir, cid),
             .)
 # Save results in CSV file
-write.csv(d_summ_surv1,file='P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/death_bl_tv_adjusted_ci.csv', row.names=FALSE)
+write.csv(d_summ_surv1,file='path/death_bl_tv_adjusted_ci.csv', row.names=FALSE)
 
