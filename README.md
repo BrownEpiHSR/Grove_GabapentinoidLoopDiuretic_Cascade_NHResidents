@@ -63,3 +63,4 @@ The analytic dataset is a weekly panel dataset in which each eligible resident i
 * Contains the binary indicator for Drug Observable Nursing Home time censor
 * Contains the binary indicator for Artificial censor
 * Contains baseline and time varying covariates
+* Includes the time final where the individuals were followed until they were censored 
