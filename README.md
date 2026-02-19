@@ -17,15 +17,18 @@ A 12-week grace period is used to allow loop diuretic initiation while avoiding 
 The analysis follows below core steps:
 
 1. Cloning
+   
 Each eligible resident is duplicated (cloned) and assigned to both treatment strategies at baseline. At the start of follow-up, both clones are identical and contribute person-time under their assigned strategy.
 
-2. Artificial Censoring
+3. Artificial Censoring
+   
 Clones are artificially censored when their observed treatment trajectory deviates from the assigned strategy. Deviations include:
 * Initiating a loop diuretic within the grace period when assigned to the non-exposed strategy.
 * Failing to initiate a loop diuretic within the grace period when assigned to the exposed strategy.
 * Discontinuation or switching of gabapentinoid during the grace period, when continued use is required under both strategies.
 
 3. Durg Observable Nurisng Home Time (DONH) Censoring
+   
 Inverse probability weighting is also used to account for informative censoring due to the end of the drug-observable nursing home (NH) episode.
 
 Follow-up for each clone ends at the earliest of:
