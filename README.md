@@ -1,5 +1,5 @@
 # IN PROGRESS...Target-Trial-Emulation-Using-CCW-and-Bootstrap-Inference
-### Estimating the Effect of Prescribing Cascades on All-Cause Mortality Using Clone–Censor–Weighting with Bootstrap-Based Inference in R
+### Lexie et al. - Gabapentinoid-loop diuretic prescribing cascades and health outcomes in older nursing home residents
 
 ## Overview
 This repository contains code to estimate the effect of loop diuretic prescribing cascades following gabapentinoid initiation on all-cause mortality among older nursing home residents. The analysis emulates a target trial using a clone–censor–weight (CCW) design and estimates uncertainty using bootstrap-based inference in R.
