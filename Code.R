@@ -54,10 +54,6 @@ cat('Done', '\n')
 # Allow large objects (e.g., data, model objects, weight models) to be exported to parallel workers when using the 'future' framework.
 options(future.globals.maxSize = +Inf) 
 
-grid.draw.ggsurvplot = function(x) {
-  survminer:::print.ggsurvplot(x, newpage=F)
-}
-
 # analysis options stored in list and saved
 d_output = list(runtime = Sys.time(),
                 runplan = list(boots = 500,
@@ -75,15 +71,15 @@ set.seed(d_output$runplan$seed)
 
 outcome_data <- read_sas("data path/Both_assign_death_final.sas7bdat", NULL)
 
-# Display the frequency distribution of DONH_cens.
-# This variable indicates whether follow-up ended due to the end of the nursing home stay.
-
-table(outcome_data$DONH_cens)
+## ------------------------------------------------------------------
+## Step: Estimate artificial censoring probabilities for assign = 0
+##  (non-exposed strategy) during the 12-week grace period
+## ------------------------------------------------------------------
 
 # Subset data for clones assigned to the non-exposed strategy (assign = 0)
 # and restrict to intervals within the 12-week grace period (t_intrv <= 12).
 # Artificial censoring can occur during this window if:
-#   - they did start a loop diuretics during the grace period
+#   - a loop diuretic is initiated within the grace period, or
 #   - gabapentinoid is discontinued or switched.
 # This subset is used to calculate artificial censoring probabilities for assign = 0 during intervals 1–12.
 
@@ -92,16 +88,17 @@ art_cens_0 <- outcome_data %>%
 
 # Fit a logistic regression model for the probability of artificial censoring in each interval, conditional on time (t_intrv) 
 
-# This model is used to build inverse-probability-of- censoring weights (IPCW): 
+# This model is used to build inverse probability of remaining uncensored weights (IPCW): 
 # Each clone is weighted by the inverse probability of remaining uncensored up to that interval under the assigned strategy.
 
 # Outcome:
 #   artificial_cens = 1 if the clone is artificially censored in the interval due to strategy deviation 
 
 # Key features:
-# - poly(t_intrv, 2, raw=TRUE): (quadratic) time trend in censoring risk
+# - poly(t_intrv, 2, raw=TRUE): quadratic time trend in censoring risk
 # - across the 12-week grace period.
 # - Baseline demographics and time-varying covariates included to adjust for predictors of artificial censoring 
+
 d_glm_wt0 = glm(artificial_cens ~ poly(t_intrv, 2, raw=T) + as.factor(hkrtrace) + as.factor(hksex) + as.factor(calander_year) + as.factor(pain) + 
                   as.factor(Prescriber_Type1) + gagne_combined_wt + as.factor(Thia_Thia_Like_Diu) + as.factor(Anti_Dep_SSRI) + as.factor(Anti_Dep_SNRI) + 
                   as.factor(Anti_Dep_TCA) + as.factor(Benzodiazepines) + as.factor (opioid_final) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
@@ -152,7 +149,7 @@ art_cens_1 <- outcome_data %>%
 #   artificial_cens = 1 if the clone is artificially censored in that interval,
 
 # Key features:
-# - poly(t_intrv, 2, raw=TRUE): flexible (quadratic) time trend in censoring risk
+# - poly(t_intrv, 2, raw=TRUE): quadratic time trend in censoring risk
 # - across the 12-week grace period.
 # - Baseline demographics and time-varying covariates included to adjust for predictors of artificial censoring 
 
@@ -167,7 +164,7 @@ d_glm_wt1 = glm(artificial_cens ~ poly(t_intrv, 2, raw=T) + as.factor(hkrtrace) 
 
 # Add the model-predicted probability of artificial censoring to the dataset.
 # fitted.values from the logistic model are Pr(artificial_cens = 1)
-# These probabilities will be used to construct inverse-probability- of-censoring weights (IPCW) in later steps of the CCW analysis.
+# These probabilities will be used to construct IPCW in later steps of the CCW analysis.
 art_cens_1$pr_art_cens = d_glm_wt1$fitted.values  
 
 # Display a summary of the logistic regression model used to estimate artificial censoring probabilities for assign = 1
@@ -179,7 +176,7 @@ summary_out<- summary (d_glm_wt1)
 # Extract the regression coefficients table and convert it into a data frame for exporting or reporting
 coef_df_1 <- as.data.frame((summary_out$coefficients))
 
-write.csv(coef_df_1,file='path/TV_adjusted/odds_ratio_assign1_artiticial_censor.csv', row.names=TRUE)
+write.csv(coef_df_1,file='path/odds_ratio_assign1_artiticial_censor.csv', row.names=TRUE)
 
 # Combine the two datasets containing predicted probabilities of artificial censoring for each treatment strategy.
 
@@ -187,7 +184,7 @@ write.csv(coef_df_1,file='path/TV_adjusted/odds_ratio_assign1_artiticial_censor.
 # art_cens_1: clones assigned to strategy 1 (initiate loop diuretic within 12 weeks)
 
 # After this step, art_cens_both contains all clones with their interval-specific predicted probabilities of artificial censoring,
-# which will be used to construct inverse-probability-of-censoring weights.
+# which will be used to construct IPCW.
 
 art_cens_both <- rbind(art_cens_0,
                        art_cens_1)
@@ -210,11 +207,11 @@ outcome_data_join = left_join(outcome_data,
 # Convert the dataset to a data.table object for efficient row-wise operations and variable creation.
 setDT(outcome_data_join)
 
-# Construct inverse-probability-of-censoring weights (IPCW).
+# Construct IPCW.
 # pr_art_cens represents: Pr(artificial censoring in this interval)
 # Therefore, the probability of remaining uncensored in the interval is: 1 - pr_art_cens
 
-# The IPCW weight for each interval during the grace period is:
+# The IPCW for each interval during the grace period is:
 #   1 / Pr(remaining uncensored)
 
 # After the 12-week grace period (t_intrv > 12), artificial censoring due to treatment strategy deviation no longer occurs, 
@@ -226,7 +223,7 @@ outcome_data_join[, art_cens_wt := fcase(
   assign==1 & t_intrv > 12, 1 # can't artificially censor after grace period 
 )]
 
-# Calculate cumulative inverse-probability-of-censoring weights (IPCW).
+# Calculate cumulative IPCW.
 
 # art_cens_wt contains the interval-specific weight: 
 #   1 / Pr(remaining uncensored in that interval)
@@ -240,7 +237,7 @@ outcome_data_join[
   , `:=`(art_cens_ipw = cumprod(art_cens_wt))
   , by = list(BENE_ID_18900, assign)]
 
-# Examine the distribution of cumulative inverse-probability-of-censoring weights (IPCW) across all observations. 
+# Examine the distribution of cumulative IPCW across all observations. 
 summary(outcome_data_join$art_cens_ipw)
 
 # Summarize the distribution of cumulative weights separately by treatment strategy.
@@ -250,7 +247,7 @@ outcome_data_join %>%
   summarise(summary_stats = list(as.data.frame(as.list(summary(art_cens_ipw))))) %>%
   unnest(summary_stats)
 
-# Examine selected quantiles of the cumulative inverse-probability-of- censoring weights (IPCW) across all observations.
+# Examine selected quantiles of the cumulative IPCW across all observations.
 quantile(outcome_data_join$art_cens_ipw,
          probs = c(0.01, 0.05, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99, 0.995, 0.997, 0.998),
          na.rm = TRUE)
@@ -265,15 +262,15 @@ outcome_data_join %>%
                                       na.rm = TRUE))) %>%
   unnest_wider(quantiles)
 
-# Save a PNG graphics device to save a plot of the distribution of cumulative inverse-probability-of-censoring weights.
+# Save a PNG graphics device to save a plot of the distribution of cumulative IPCW.
 png(
-  filename = "P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/boxplot_overall_art_cens.png",
+  filename = "path/boxplot_overall_art_cens.png",
   width    = 800,    # in pixels
   height   = 600,    # in pixels
   res      = 100     # resolution in ppi
 )
 
-# Create a boxplot of cumulative inverse-probability-of-censoring weights (IPCW) by follow-up interval (t_intrv).
+# Create a boxplot of cumulative IPCW by follow-up interval (t_intrv).
 # This diagnostic plot helps assess:
 #   - how weights evolve over time,
 #   - overall stability of the censoring weights.
@@ -292,17 +289,17 @@ boxplot(
 
 dev.off()
 
-# Save a PNG graphics to save a plot of cumulative inverse-probability-of-censoring weights (IPCW) for clones assigned
+# Save a PNG graphics to save a plot of cumulative IPCW for clones assigned
 # to the non-exposed strategy (assign = 0).
 
 png(
-  filename = "P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/boxplot_assign0_art_cens.png",
+  filename = "path/boxplot_assign0_art_cens.png",
   width    = 800,    # in pixels
   height   = 600,    # in pixels
   res      = 100     # resolution in ppi
 )
 
-# Create a boxplot of cumulative inverse-probability-of-censoring weights by follow-up interval restricted to assign = 0 clones.
+# Create a boxplot of cumulative IPCW by follow-up interval restricted to assign = 0 clones.
 boxplot(
   art_cens_ipw ~ t_intrv,
   data = outcome_data_join[assign == 0],
@@ -318,16 +315,16 @@ boxplot(
 
 dev.off()
 
-# Save a PNG graphics to save a plot of cumulative inverse-probability-of-censoring weights (IPCW) for clones assigned
+# Save a PNG graphics to save a plot of cumulative IPCW for clones assigned
 # to the non-exposed strategy (assign = 1).
 png(
-  filename = "P:/casca/shared/Richa/Aim 3A/Death/TV_adjusted/boxplot_assign1_art_cens.png",
+  filename = "path/boxplot_assign1_art_cens.png",
   width    = 800,    # in pixels
   height   = 600,    # in pixels
   res      = 100     # resolution in ppi
 )
 
-# Create a boxplot of cumulative inverse-probability-of-censoring weights by follow-up interval restricted to assign = 1 clones.
+# Create a boxplot of cumulative IPCW by follow-up interval restricted to assign = 1 clones.
 boxplot(
   art_cens_ipw ~ t_intrv,
   data = outcome_data_join[assign == 1],
@@ -344,12 +341,12 @@ dev.off()
 
 ## calculate DONH end censoring probabilities for assign = 0, all intervals
 
-## ----------------------------------------------------------------------------------------
-## Step: Estimate Drug Observable Nursing Home (DONH) censoring probabilities for assign = 0
-## -----------------------------------------------------------------------------------------
+## -----------------------------------------------------------------------------------------------------
+## Step: Estimate drug-observable nursing home episode end (DONH) censoring probabilities for assign = 0
+## -----------------------------------------------------------------------------------------------------
 
 # Subset to clones assigned to strategy 0 (assign = 0).
-# DONH_cens is a censoring indicator for end of nursing home stay followup 
+# DONH_cens is a censoring indicator for end of nursing home stay follow-up 
 
 donh_cens_0 <- outcome_data %>%
   filter(assign == 0)
@@ -359,14 +356,14 @@ donh_cens_0 <- outcome_data %>%
 # Outcome:
 #   DONH_cens = 1 if follow-up is censored due to end of nursing home stay at/within a given interval
 
-# Predictors:
-#   - poly(t_intrv, 2, raw=TRUE): 
-#     flexibly over follow-up time.
-#   - baseline/time-varying covariates: included to model the probability of
+# Key features:
+# - poly(t_intrv, 2, raw=TRUE): quadratic time trend in censoring risk
+# - across the follow-up period.
+# - Baseline demographics and time-varying covariates included to adjust for predictors of DONH censoring 
 
 # Purpose in this analysis:
 #   This model provides Pr(DONH_cens = 1 | covariates), which can be used to
-#   create inverse-probability-of-censoring weights for nursing home censoring (separately from artificial censoring weights).
+#   create IPCW for nursing home censoring (separately from artificial censoring weights).
 
 d_glm_wt2 = glm(DONH_cens ~ poly(t_intrv, 2, raw=T) + as.factor(hkrtrace) + as.factor(hksex) + as.factor(calander_year) + as.factor(pain) + 
                   as.factor(Prescriber_Type1) + gagne_combined_wt + as.factor(Thia_Thia_Like_Diu) + as.factor(Anti_Dep_SSRI) + as.factor(Anti_Dep_SNRI) + 
@@ -396,10 +393,10 @@ coef_df <- as.data.frame((summary_out$coefficients))
 # Save the coefficient table to a CSV file 
 write.csv(coef_df,file='path/odds_ratio_assign0_DONH_censor.csv', row.names=TRUE)
 
-## ------------------------------------------------------------------
-## Step: Estimate nursing home (DONH) censoring probabilities
+## --------------------------------------------------------------------------------------
+## Step: Estimate drug-observable nursing home (DONH) episode end censoring probabilities
 ##       for clones assigned to strategy 1 (assign = 1)
-## ------------------------------------------------------------------
+## --------------------------------------------------------------------------------------
 
 # Subset the dataset to clones assigned to the exposed strategy (assign = 1).
 donh_cens_1 <- outcome_data %>%
@@ -408,15 +405,17 @@ donh_cens_1 <- outcome_data %>%
 # Fit a pooled logistic regression model to estimate the probability of DOMH censoring in each interval among assign = 1 clones.
 
 # Outcome:
-#   DONH_cens = 1 if follow-up ends due to DONH end at that interval
+#   DONH_cens = 1 if follow-up is censored due to end of nursing home stay at/within a given interval
 
-# Predictors:
-#   - poly(t_intrv, 2, raw=TRUE): 
-#   - Baseline and time-varying covariates representing demographics,
-#     clinical status, medication use, utilization, and facility characteristics.
+# Key features:
+# - poly(t_intrv, 2, raw=TRUE): quadratic time trend in censoring risk
+# - across the follow-up period.
+# - Baseline demographics and time-varying covariates included to adjust for predictors of DONH censoring 
 
-# Purpose:
-#   The fitted probabilities from this model are later used to construct IPCW weights for DONH censoring
+# Purpose in this analysis:
+#   This model provides Pr(DONH_cens = 1 | covariates), which can be used to
+#   create IPCW for nursing home censoring (separately from artificial censoring weights).
+
 d_glm_wt3 = glm(DONH_cens ~ poly(t_intrv, 2, raw=T) + as.factor(hksex) + as.factor(calander_year) + as.factor(pain) + as.factor(Prescriber_Type1) 
                   + gagne_combined_wt + as.factor(Thia_Thia_Like_Diu) + as.factor(Anti_Dep_SSRI) + as.factor(Anti_Dep_SNRI) +  as.factor(Anti_Dep_TCA) +
                   as.factor(Benzodiazepines) + as.factor (opioid_final) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
@@ -448,7 +447,7 @@ write.csv(coef_df,file='path/odds_ratio_assign1_DONH_censor.csv', row.names=TRUE
 # donh_cens_1: clones assigned to strategy 1 (assign = 1)
 
 # After this step, donh_cens_both contains all clones with their interval-specific predicted probabilities of DONH censoring,
-# which will be used to construct inverse-probability-of-censoring weights
+# which will be used to construct IPCW
 donh_cens_both <- rbind(donh_cens_0,
                         donh_cens_1)
 
@@ -458,7 +457,7 @@ donh_cens_both <- rbind(donh_cens_0,
 #   - BENE_ID_18900 : resident identifier
 #   - t_intrv       : follow-up interval
 #   - assign        : treatment strategy
-#   - pr_donh_cens  : predicted probability of nursing home censoring
+#   - pr_donh_cens  : predicted probability of DONH censoring
 
 # The join is performed at the resident–interval–assign level so that each observation receives the correct predicted probability 
 outcome_data_final = left_join(outcome_data_join,
@@ -468,7 +467,7 @@ outcome_data_final = left_join(outcome_data_join,
 # Convert the dataset to a data.table object to allow efficient creation of new variables by reference.
 setDT(outcome_data_final)
 
-# Construct interval-specific inverse-probability-of-censoring weights for DONH censoring
+# Construct interval-specific IPCW for DONH censoring
 
 # The probability of remaining uncensored due to DONH end in the interval is:
 #   1 - pr_donh_cens
@@ -483,7 +482,7 @@ outcome_data_final[, donh_cens_wt := fcase(
   assign==1, 1 / (1-pr_donh_cens) # inverse prob of no DONH censoring
 )]
 
-# Calculate cumulative inverse-probability-of-censoring weights (IPCW) for DONH censoring.
+# Calculate cumulative IPCW for DONH censoring.
 
 # donh_cens_wt contains the interval-specific weight:
 #   1 / Pr(remaining uncensored due to DONH censoring in that interval)
@@ -518,15 +517,15 @@ outcome_data_final %>%
                                       na.rm = TRUE))) %>%
   unnest_wider(quantiles)
 
-# Save a PNG graphics to save a plot of cumulative inverse-probability-of-censoring weights for DONH censoring.
+# Save a PNG graphics to save a plot of cumulative IPCW for DONH censoring.
 png(
-  filename = "path/TV_adjusted/boxplot_overall_DONH_cens1.png",
+  filename = "path/boxplot_overall_DONH_cens1.png",
   width    = 800,    # in pixels
   height   = 600,    # in pixels
   res      = 100     # resolution in ppi
 )
 
-# Create a boxplot of cumulative inverse-probability-of-censoring weights (IPCW) for DONH censoring by follow-up interval.
+# Create a boxplot of cumulative IPCW for DONH censoring by follow-up interval.
 boxplot(
   donh_cens_ipw ~ t_intrv,
   data = outcome_data_final,
@@ -543,7 +542,7 @@ boxplot(
 dev.off()
 
 
-# Save a PNG graphics to save a plot of cumulative inverse-probability-of-censoring weights (IPCW) for DONH
+# Save a PNG graphics to save a plot of cumulative IPCW for DONH
 # censoring among clones assigned to strategy 0 (assign = 0).
 png(
   filename = "path/boxplot_assign0_DONH_cens.png",
@@ -568,7 +567,7 @@ boxplot(
 
 dev.off()
 
-# Save a PNG graphics to save a plot of cumulative inverse-probability-of-censoring weights (IPCW) for DONH
+# Save a PNG graphics to save a plot of cumulative IPCW for DONH
 # censoring among clones assigned to strategy 1 (assign = 1).
 png(
   filename = "path/boxplot_assign1_DONH_cens.png",
@@ -597,7 +596,7 @@ dev.off()
 
 # Construct the final inverse-probability-of-censoring weight (IPCW) by multiplying cumulative weights for:
 #   1) Artificial censoring 
-#   2) Drug Observable Nursing Home Time censoring 
+#   2) Censoring due to end of the drug-observable nursing home episode
 
 # The final weight represents the inverse probability that a clone remains uncensored due to BOTH censoring processes up to each interval.
 outcome_data_final$ipw = outcome_data_final$art_cens_ipw * outcome_data_final$donh_cens_ipw
@@ -605,9 +604,9 @@ outcome_data_final$ipw = outcome_data_final$art_cens_ipw * outcome_data_final$do
 # ------------------------------------------------------------------------------
 # Weight diagnostics: FINAL combined IPCW (artificial censoring × DONH censoring)
 # -------------------------------------------------------------------------------
-# These summaries and quantiles assess the distribution and stability of the final inverse-probability-of-censoring weights (ipw), which combine:
+# These summaries and quantiles assess the distribution and stability of the final IPCW (ipw), which combine:
 #   - cumulative artificial censoring weights (art_cens_ipw), and
-#   - cumulative drug observable nursing home time weights (donh_cens_ipw).
+#   - cumulative drug-observable nursing home time censoring weights (donh_cens_ipw).
 
 # Overall distribution of the final combined weights
 
@@ -634,7 +633,7 @@ outcome_data_final %>%
                                       na.rm = TRUE))) %>%
   unnest_wider(quantiles)
 
-# Save a PNG graphics to save a plot of the final combined inverse-probability weights (IPW).
+# Save a PNG graphics to save a plot of the final combined IPCW.
 png(
   filename = "path/boxplot_overall_combined_IPW1.png",
   width    = 800,    # in pixels
@@ -658,7 +657,7 @@ boxplot(
 
 dev.off()
  
-# Save a PNG graphics to save a plot of the final combined inverse-probability weights (IPW) for clones
+# Save a PNG graphics to save a plot of the final combined IPCW for clones
 # assigned to strategy 0 (assign = 0).
 png(
   filename = "path/boxplot_assign0_combined_IPW.png",
@@ -683,7 +682,7 @@ boxplot(
 
 dev.off()
 
-# Save a PNG graphics to save a plot of the final combined inverse-probability weights (IPW) for clones
+# Save a PNG graphics to save a plot of the final combined IPCW for clones
 # assigned to strategy 1 (assign = 1).
 png(
   filename = "path/boxplot_assign1_combined_IPW.png",
@@ -722,7 +721,7 @@ dev.off()
 #   - Interaction between time and assign allows the effect of strategy to vary over time.
 
 # Weights:
-#   ipw = final inverse-probability weights accounting for both artificial censoring and DONH time censoring.
+#   ipw = final IPCW accounting for both artificial censoring and DONH time censoring.
 
 # This weighted pooled logistic regression approximates a discrete-time hazard model for estimating cumulative incidence
 # under each treatment strategy in the clone–censor–weight framework.
@@ -735,13 +734,13 @@ d_glm_pe = glm(event_death_final~ poly(t_intrv, 2, raw=T)*assign,data=outcome_da
 # pred_prob0:  observations for treatment strategy 0
 # pred_prob1:  observations for treatment strategy 1
 
-# t_intrv = 1:53 represents the sequence of follow-up intervals over which predicted probabilities 
+# t_intrv = 1:52 represents the sequence of follow-up intervals over which predicted probabilities 
 # (and later survival estimates) will be calculated.
 
 # Combine the two datasets so that predicted probabilities can be generated for both strategies over all intervals.
 
-pred_prob0 <- data.frame(t_intrv = 1:53, assign = 0)
-pred_prob1 <- data.frame(t_intrv = 1:53, assign = 1)
+pred_prob0 <- data.frame(t_intrv = 1:52, assign = 0)
+pred_prob1 <- data.frame(t_intrv = 1:52, assign = 1)
 pred_prob <- rbind(pred_prob0,
                    pred_prob1)
 
@@ -940,7 +939,7 @@ d_fun_getplrwt = function(dta_outc, ...) {
     , by = list(BENE_ID_18900, assign)]
   
   # --------------------------------------------------------------
-  # Nursing home (DONH) censoring model (bootstrap replicate)
+  # DONH episode end censoring model (bootstrap replicate)
   #   - Fit separately by assigned strategy (assign = 0 here)
   #   - Uses pooled logistic regression over person-interval data
   #   - Applies Poisson bootstrap frequency weights (freqwt) clustered by person
@@ -1086,8 +1085,8 @@ d_fun_getplrwt = function(dta_outc, ...) {
   # --------------------------------------------------------------
   
   # Create hypothetical datasets representing follow-up intervals under each treatment strategy.
-  pred0 <- data.frame(t_intrv = 1:53, assign = 0)
-  pred1 <- data.frame(t_intrv = 1:53, assign = 1)
+  pred0 <- data.frame(t_intrv = 1:52, assign = 0)
+  pred1 <- data.frame(t_intrv = 1:52, assign = 1)
  
   # Combine both strategies into one dataset for prediction
    pred <- rbind(pred0,
@@ -1171,7 +1170,7 @@ d_hist = d_surv %>%
 
 # Save a PNG graphics to save a histogram plot of bootstrap estimates
 png(
-  filename = "path/TV_adjusted/bs_hist_rd.png",
+  filename = "path/bs_hist_rd.png",
   width    = 800,    # in pixels
   height   = 600,    # in pixels
   res      = 100     # resolution in ppi
@@ -1194,7 +1193,7 @@ dev.off()
 
 # Save a new PNG figure for the risk ratio histogram
 png(
-  filename = "path/TV_adjusted/bs_hist_rr.png",
+  filename = "path/bs_hist_rr.png",
   width    = 800,    # in pixels
   height   = 600,    # in pixels
   res      = 100     # resolution in ppi
