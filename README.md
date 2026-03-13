@@ -27,7 +27,7 @@ Clones are artificially censored when their observed treatment trajectory deviat
 * Failing to initiate a loop diuretic within the grace period when assigned to the exposed strategy.
 * Discontinuation or switching of gabapentinoid during the grace period, when continued use is required under both strategies.
 
-3. Durg Observable Nurisng Home Time (DONH) Censoring
+3. Drug Observable Nursing Home Time (DONH) Censoring
    
 Inverse probability weighting is also used to account for informative censoring due to the end of the drug-observable nursing home (NH) episode.
 
