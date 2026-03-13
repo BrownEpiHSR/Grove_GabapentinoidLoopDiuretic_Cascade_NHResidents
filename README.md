@@ -1,5 +1,5 @@
 # IN PROGRESS...Target-Trial-Emulation-Using-CCW-and-Bootstrap-Inference
-### Lexie et al. - Gabapentinoid-loop diuretic prescribing cascades and health outcomes in older nursing home residents
+### Grove et al. - Gabapentinoid-loop diuretic prescribing cascades and health outcomes in older nursing home residents
 
 ## Overview
 This repository contains code to estimate the effect of loop diuretic prescribing cascades following gabapentinoid initiation on all-cause mortality among older nursing home residents. The analysis emulates a target trial using a clone–censor–weight (CCW) design and estimates uncertainty using bootstrap-based inference in R.
@@ -27,7 +27,7 @@ Clones are artificially censored when their observed treatment trajectory deviat
 * Failing to initiate a loop diuretic within the grace period when assigned to the exposed strategy.
 * Discontinuation or switching of gabapentinoid during the grace period, when continued use is required under both strategies.
 
-3. Drug Observable Nursing Home Time (DONH) Censoring
+3. Drug-Observable Nursing Home Time (DONH) Censoring
    
 Inverse probability weighting is also used to account for informative censoring due to the end of the drug-observable nursing home (NH) episode.
 
@@ -36,7 +36,7 @@ Follow-up for each clone ends at the earliest of:
 * Deviation from assigned strategy
 * Hospice
 * Enrollment end
-* Drug observable nursing home time end
+* Drug-observable nursing home time end
 * Study end date (December 31, 2022)
 * End of followup time
 
@@ -57,10 +57,10 @@ Risk estimates and confidence intervals are obtained using bootstrap resampling 
 
 ### Data Structure
 The analytic dataset is a weekly panel dataset in which each eligible resident is duplicated into two clones corresponding to the two treatment strategies.
-* Included both set of cloned, assigned and unassigned
+* Included both sets of clones, assigned and unassigned
 * Person weekly panel dataset
 * Contains treatment strategy indicator (Assign)
-* Contains the binary indicator for Drug Observable Nursing Home time censor
-* Contains the binary indicator for Artificial censor
-* Contains baseline and time varying covariates
-* Includes the time final where the individuals were followed until they were censored 
+* Contains the binary indicator for drug-observable nursing home time end censoring
+* Contains the binary indicator for artificial censoring
+* Contains baseline and time-varying covariates
+* Includes the time_final that specifies when clones' follow-up time ends
