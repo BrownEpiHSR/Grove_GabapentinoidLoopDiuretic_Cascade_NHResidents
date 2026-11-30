@@ -1,8 +1,8 @@
 # IN PROGRESS...Target-Trial-Emulation-Using-CCW-and-Bootstrap-Inference
-### Grove et al. - Gabapentinoid-loop diuretic prescribing cascades and health outcomes in older nursing home residents
+### Grove et al. - Potential gabapentinoid-loop diuretic prescribing cascades and health outcomes in older nursing home residents
 
 ## Overview
-This repository contains code to estimate the effect of loop diuretic prescribing cascades following gabapentinoid initiation on all-cause mortality among older nursing home residents. The analysis emulates a target trial using a clone–censor–weight (CCW) design and estimates uncertainty using bootstrap-based inference in R.
+This repository contains code to estimate the association between exposure to a potential loop diuretic prescribing cascade following gabapentinoid initiation and all-cause mortality among older nursing home residents. The analysis emulates a target trial using a clone–censor–weight (CCW) design and estimates uncertainty using bootstrap-based inference in R.
 
 In this study, eligible residents are individuals initiating a gabapentinoid. The date of gabapentinoid initiation defines time zero.
 
@@ -35,10 +35,10 @@ Follow-up for each clone ends at the earliest of:
 * Death
 * Deviation from assigned strategy
 * Hospice
-* Enrollment end
+* Medicare disenrollment
 * Drug-observable nursing home time end
 * Study end date (December 31, 2022)
-* End of followup time
+* End of follow-up time
 
 4. Weighting
 
@@ -53,7 +53,7 @@ These weights allow estimation of outcome risks that approximate those expected 
 The primary outcome is all-cause mortality. Deaths are counted if they occur before censoring.
 
 ### Statistical Inference
-Risk estimates and confidence intervals are obtained using bootstrap resampling in R.
+Risk estimates and confidence intervals are obtained using percentile-based Poisson bootstrap resampling in R.
 
 ### Data Structure
 The analytic dataset is a weekly panel dataset in which each eligible resident is duplicated into two clones corresponding to the two treatment strategies.
