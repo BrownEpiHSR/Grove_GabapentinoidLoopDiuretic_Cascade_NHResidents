@@ -86,7 +86,7 @@ outcome_data <- read_sas("data path/Both_assign_death_final.sas7bdat", NULL)
 art_cens_0 <- outcome_data %>%
   filter(assign == 0 & t_intrv <= 12)
 
-# Fit a logistic regression model for the probability of artificial censoring in each interval, conditional on time (t_intrv) 
+# Fit a logistic regression model for the probability of artificial censoring in each interval 
 
 # This model is used to build inverse probability of remaining uncensored weights (IPCW): 
 # Each clone is weighted by the inverse probability of remaining uncensored up to that interval under the assigned strategy.
@@ -241,7 +241,6 @@ outcome_data_join[
 summary(outcome_data_join$art_cens_ipw)
 
 # Summarize the distribution of cumulative weights separately by treatment strategy.
-# This is useful because censoring mechanisms and weight distributions may differ between assign = 0 and assign = 1.
 outcome_data_join %>%
   group_by(assign) %>% 
   summarise(summary_stats = list(as.data.frame(as.list(summary(art_cens_ipw))))) %>%
@@ -253,7 +252,6 @@ quantile(outcome_data_join$art_cens_ipw,
          na.rm = TRUE)
 
 # Compute the same quantiles separately by treatment strategy (assign).
-# Weight distributions may differ by strategy because the censoring mechanisms differ between exposed and non-exposed clones.
 outcome_data_join %>%
   group_by(assign) %>%
   summarise(quantiles = list(quantile(art_cens_ipw, probs = c(0.01, 0.05, 0.25, 0.5, 
