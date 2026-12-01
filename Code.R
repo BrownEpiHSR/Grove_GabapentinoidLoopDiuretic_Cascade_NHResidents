@@ -611,7 +611,6 @@ outcome_data_final$ipw = outcome_data_final$art_cens_ipw * outcome_data_final$do
 summary(outcome_data_final$ipw)
 
 # Distribution of final weights by assigned strategy (assign)
-# (useful because weight distributions often differ by strategy in CCW analyses)
 outcome_data_final %>%
   group_by(assign) %>%
   summarise(summary_stats = list(as.data.frame(as.list(summary(ipw))))) %>%
