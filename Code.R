@@ -125,9 +125,6 @@ coef_df <- as.data.frame((summary_out$coefficients))
 # Save the coefficient table to a CSV file 
 write.csv(coef_df,file='path/odds_ratio_assign0_artiticial_censor.csv', row.names=TRUE)
 
-## calculate artificial censoring probabilities for assign = 1, intervals 1-12
-
-# subset panel dataset to intervals 1-12 for assign = 0
 
 ## ------------------------------------------------------------------
 ## Step: Estimate artificial censoring probabilities for assign = 1
@@ -314,7 +311,7 @@ boxplot(
 dev.off()
 
 # Save a PNG graphics to save a plot of cumulative IPCW for clones assigned
-# to the non-exposed strategy (assign = 1).
+# to the exposed strategy (assign = 1).
 png(
   filename = "path/boxplot_assign1_art_cens.png",
   width    = 800,    # in pixels
@@ -400,7 +397,7 @@ write.csv(coef_df,file='path/odds_ratio_assign0_DONH_censor.csv', row.names=TRUE
 donh_cens_1 <- outcome_data %>%
   filter(assign == 1)
 
-# Fit a pooled logistic regression model to estimate the probability of DOMH censoring in each interval among assign = 1 clones.
+# Fit a pooled logistic regression model to estimate the probability of DONH censoring in each interval among assign = 1 clones.
 
 # Outcome:
 #   DONH_cens = 1 if follow-up is censored due to end of nursing home stay at/within a given interval
@@ -968,7 +965,7 @@ d_fun_getplrwt = function(dta_outc, ...) {
   dta_donh0$pr_donh_cens = d_glm_donh0$fitted.values
   
   # Strategy 1 (assign = 1): pooled logistic model for DONH time censoring
-  # Same structure as above, fit within assign = 1 clones during grace period
+  # Same structure as above, fit within assign = 1 clones
   d_glm_donh1 = glm(DONH_cens ~ poly(t_intrv, 2, raw=T) + as.factor(hkrtrace) + as.factor(hksex) + as.factor(calendar_year) + as.factor(pain) +  
                       as.factor(Prescriber_Type1) + gagne_combined_wt + as.factor(Thia_Thia_Like_Diu) + as.factor(Anti_Dep_SSRI) + as.factor(Anti_Dep_SNRI) + 
                       as.factor(Anti_Dep_TCA) + as.factor(Benzodiazepines) + as.factor (opioid_final) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
