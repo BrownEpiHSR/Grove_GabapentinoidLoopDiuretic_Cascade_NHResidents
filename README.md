@@ -1,4 +1,4 @@
-# IN PROGRESS...Target-Trial-Emulation-Using-CCW-and-Bootstrap-Inference
+# Target-Trial-Emulation-Using-CCW-and-Bootstrap-Inference
 ### Grove et al. - Potential gabapentinoid-loop diuretic prescribing cascades and health outcomes in older nursing home residents
 
 ## Overview
