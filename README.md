@@ -1,8 +1,10 @@
-# Target-Trial-Emulation-Using-CCW-and-Bootstrap-Inference
-### Grove et al. - Potential gabapentinoid-loop diuretic prescribing cascades and health outcomes in older nursing home residents
+## Grove et al. - Potential gabapentinoid-loop diuretic prescribing cascades and health outcomes in older nursing home residents
 
 ## Overview
-This repository contains code to estimate the association between exposure to a potential loop diuretic prescribing cascade following gabapentinoid initiation and all-cause mortality among older nursing home residents. The analysis emulates a target trial using a clone–censor–weight (CCW) design and estimates uncertainty using bootstrap-based inference in R.
+
+This repository contains code and data documentation supporting the analyses in "Potential gabapentinoid-loop diuretic prescribing cascades and health outcomes in older nursing home residents".
+
+The study estimated the association between exposure to a potential loop diuretic prescribing cascade following gabapentinoid initiation and all-cause mortality among older nursing home residents. The analysis emulates a target trial using a clone–censor–weight (CCW) design and estimates uncertainty using bootstrap-based inference in R.
 
 In this study, eligible residents are individuals initiating a gabapentinoid. The date of gabapentinoid initiation defines time zero.
 
@@ -20,7 +22,7 @@ The analysis follows below core steps:
    
 Each eligible resident is duplicated (cloned) and assigned to both treatment strategies at baseline. At the start of follow-up, both clones are identical and contribute person-time under their assigned strategy.
 
-3. Artificial Censoring
+2. Artificial Censoring
    
 Clones are artificially censored when their observed treatment trajectory deviates from the assigned strategy. Deviations include:
 * Initiating a loop diuretic within the grace period when assigned to the non-exposed strategy.
