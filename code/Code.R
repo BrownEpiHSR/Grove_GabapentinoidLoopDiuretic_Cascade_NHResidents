@@ -1,3 +1,7 @@
+## Project: Grove_GabapentinoidLoopDiuretic_Cascade_NHResidents
+## Purpose: Fit artificial censoring weights and fit weighted outcome model to estimate all-cause mortality risk under each treatment strategy,
+## the risk difference, and the risk ratio. Use bootstrapping to calculate 95% confidence intervals for each estimate.
+
 ## Load the required libraries
 library(survival)
 library(survminer)
