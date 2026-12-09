@@ -105,12 +105,12 @@ art_cens_0 <- outcome_data %>%
 
 d_glm_wt0 = glm(artificial_cens ~ poly(t_intrv, 2, raw=T) + as.factor(hkrtrace) + as.factor(hksex) + as.factor(calendar_year) + as.factor(pain) + 
                   as.factor(Prescriber_Type1) + gagne_combined_wt + as.factor(Thia_Thia_Like_Diu) + as.factor(Anti_Dep_SSRI) + as.factor(Anti_Dep_SNRI) + 
-                  as.factor(Anti_Dep_TCA) + as.factor(Benzodiazepines) + as.factor (opioid_final) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
+                  as.factor(Anti_Dep_TCA) + as.factor(Benzodiazepines) + as.factor (analgesics) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
                   as.factor(ANTIPSYCHOTICS) + as.factor(antiepileptics) + as.factor(Dihydropyridine_CCB) + as.factor(Non_Dihydropyridine_CCB) + pos_nursing1+ 
                   as.factor(pain_fibro) + as.factor(epilep) + as.factor(adrd_final) + as.factor(Anxi_final) + as.factor(dip_bip_final) + as.factor(dib_mel_final)+
                   as.factor(sizecat4) + as.factor(profit) + as.factor(hosp_category) + as.factor(oupt_category) + as.factor(ER_category) + as.factor(drug_cnt_category)+
-                  as.factor(age_category1) + as.factor(Pregabalin) + as.factor(dose_category_baseline)+ as.factor(Avg_dose_category_TV) + 
-                  as.factor(m3_CFS_baseline) + as.factor(m3_adl_baseline) + as.factor(m3_cfs_TV) + as.factor(musc_relax), 
+                  as.factor(age_category1) + as.factor(Pregabalin) + as.factor(dose_category_baseline)+ as.factor(dose_category_TV) + 
+                  as.factor(m3_CFS_baseline) + as.factor(m3_adl_baseline) + as.factor(m3_CFS_TV) + as.factor(musc_relax), 
                   data=art_cens_0, family=binomial())
 
 # Add the model-predicted probability of artificial censoring to the dataset.
@@ -156,12 +156,12 @@ art_cens_1 <- outcome_data %>%
 
 d_glm_wt1 = glm(artificial_cens ~ poly(t_intrv, 2, raw=T) + as.factor(hkrtrace) + as.factor(hksex) + as.factor(calendar_year) + as.factor(pain) + 
                   as.factor(Prescriber_Type1) + gagne_combined_wt + as.factor(Thia_Thia_Like_Diu) + as.factor(Anti_Dep_SSRI) + as.factor(Anti_Dep_SNRI) + 
-                  as.factor(Anti_Dep_TCA) + as.factor(Benzodiazepines) + as.factor (opioid_final) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
+                  as.factor(Anti_Dep_TCA) + as.factor(Benzodiazepines) + as.factor (analgesics) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
                   as.factor(ANTIPSYCHOTICS) + as.factor(antiepileptics) + as.factor(Dihydropyridine_CCB) + as.factor(Non_Dihydropyridine_CCB) + pos_nursing1+ 
                   as.factor(pain_fibro) + as.factor(epilep) + as.factor(adrd_final) + as.factor(Anxi_final) + as.factor(dip_bip_final) + as.factor(dib_mel_final)+
                   as.factor(sizecat4) + as.factor(profit) + as.factor(hosp_category) + as.factor(oupt_category) + as.factor(ER_category) + as.factor(drug_cnt_category)+
                   as.factor(age_category1) + as.factor(Pregabalin) + as.factor(dose_category_baseline)+ as.factor(m3_CFS_baseline) + as.factor(m3_adl_baseline) +
-                  as.factor(Avg_dose_category_TV) + as.factor(m3_cfs_TV) + as.factor(musc_relax), data=art_cens_1, family=binomial())
+                  as.factor(dose_category_TV) + as.factor(m3_CFS_TV) + as.factor(musc_relax), data=art_cens_1, family=binomial())
 
 # Add the model-predicted probability of artificial censoring to the dataset.
 # fitted.values from the logistic model are Pr(artificial_cens = 1)
@@ -366,12 +366,12 @@ donh_cens_0 <- outcome_data %>%
 
 d_glm_wt2 = glm(DONH_cens ~ poly(t_intrv, 2, raw=T) + as.factor(hkrtrace) + as.factor(hksex) + as.factor(calendar_year) + as.factor(pain) + 
                   as.factor(Prescriber_Type1) + gagne_combined_wt + as.factor(Thia_Thia_Like_Diu) + as.factor(Anti_Dep_SSRI) + as.factor(Anti_Dep_SNRI) + 
-                  as.factor(Anti_Dep_TCA) + as.factor(Benzodiazepines) + as.factor (opioid_final) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
+                  as.factor(Anti_Dep_TCA) + as.factor(Benzodiazepines) + as.factor (analgesics) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
                   as.factor(ANTIPSYCHOTICS) + as.factor(antiepileptics) + as.factor(Dihydropyridine_CCB) + as.factor(Non_Dihydropyridine_CCB) + pos_nursing1+ 
                   as.factor(pain_fibro) + as.factor(epilep) + as.factor(adrd_final) + as.factor(Anxi_final) + as.factor(dip_bip_final) + as.factor(dib_mel_final)+
                   as.factor(sizecat4) + as.factor(profit) + as.factor(hosp_category) + as.factor(oupt_category) + as.factor(ER_category) + as.factor(drug_cnt_category)+
                   as.factor(age_category1) + as.factor(Pregabalin) + as.factor(dose_category_baseline)+ as.factor(m3_CFS_baseline) + as.factor(m3_adl_baseline) +
-                  as.factor(Avg_dose_category_TV) + as.factor(m3_cfs_TV) + as.factor(musc_relax), data=donh_cens_0, family=binomial())
+                  as.factor(dose_category_TV) + as.factor(m3_CFS_TV) + as.factor(musc_relax), data=donh_cens_0, family=binomial())
 
 
 # Store the predicted probability of DONH censoring for each person-interval among clones assigned to strategy 0 (assign = 0).
@@ -417,12 +417,12 @@ donh_cens_1 <- outcome_data %>%
 
 d_glm_wt3 = glm(DONH_cens ~ poly(t_intrv, 2, raw=T) +  + as.factor(hkrtrace) + as.factor(hksex) + as.factor(calendar_year) + as.factor(pain) + as.factor(Prescriber_Type1) 
                   + gagne_combined_wt + as.factor(Thia_Thia_Like_Diu) + as.factor(Anti_Dep_SSRI) + as.factor(Anti_Dep_SNRI) +  as.factor(Anti_Dep_TCA) +
-                  as.factor(Benzodiazepines) + as.factor (opioid_final) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
+                  as.factor(Benzodiazepines) + as.factor (analgesics) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
                   as.factor(ANTIPSYCHOTICS) + as.factor(antiepileptics) + as.factor(Dihydropyridine_CCB) + as.factor(Non_Dihydropyridine_CCB) + pos_nursing1+ 
                   as.factor(pain_fibro) + as.factor(epilep) + as.factor(adrd_final) + as.factor(Anxi_final) + as.factor(dip_bip_final) + as.factor(dib_mel_final)+
                   as.factor(sizecat4) + as.factor(profit) + as.factor(hosp_category) + as.factor(oupt_category) + as.factor(ER_category) + as.factor(drug_cnt_category)+
                   as.factor(age_category1) + as.factor(Pregabalin) + as.factor(dose_category_baseline)+ as.factor(m3_CFS_baseline) + as.factor(m3_adl_baseline) +
-                  as.factor(Avg_dose_category_TV) + as.factor(m3_cfs_TV) + as.factor(musc_relax), data=donh_cens_1, family=binomial())
+                  as.factor(dose_category_TV) + as.factor(m3_CFS_TV) + as.factor(musc_relax), data=donh_cens_1, family=binomial())
 
 # Store the predicted probability of nursing home censoring for each person-interval among clones assigned to strategy 1 (assign = 1).
 donh_cens_1$pr_donh_cens = d_glm_wt3$fitted.values  
@@ -865,12 +865,12 @@ d_fun_getplrwt = function(dta_outc, ...) {
   
   d_glm_art0 = glm(artificial_cens ~ poly(t_intrv, 2, raw=T) + as.factor(hkrtrace) + as.factor(hksex) + as.factor(calendar_year) + as.factor(pain) + 
                      as.factor(Prescriber_Type1) + gagne_combined_wt + as.factor(Thia_Thia_Like_Diu) + as.factor(Anti_Dep_SSRI) + as.factor(Anti_Dep_SNRI) + 
-                     as.factor(Anti_Dep_TCA) + as.factor(Benzodiazepines) + as.factor (opioid_final) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
+                     as.factor(Anti_Dep_TCA) + as.factor(Benzodiazepines) + as.factor (analgesics) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
                      as.factor(ANTIPSYCHOTICS) + as.factor(antiepileptics) + as.factor(Dihydropyridine_CCB) + as.factor(Non_Dihydropyridine_CCB) + pos_nursing1+ 
                      as.factor(pain_fibro) + as.factor(epilep) + as.factor(adrd_final) + as.factor(Anxi_final) + as.factor(dip_bip_final) + as.factor(dib_mel_final)+
                      as.factor(sizecat4) + as.factor(profit) + as.factor(hosp_category) + as.factor(oupt_category) + as.factor(ER_category) + as.factor(drug_cnt_category)+
-                     as.factor(age_category1) + as.factor(Pregabalin) + as.factor(dose_category_baseline)+ as.factor(Avg_dose_category_TV) + 
-                     as.factor(m3_CFS_baseline) + as.factor(m3_adl_baseline) + as.factor(m3_cfs_TV) + as.factor(musc_relax), 
+                     as.factor(age_category1) + as.factor(Pregabalin) + as.factor(dose_category_baseline)+ as.factor(dose_category_TV) + 
+                     as.factor(m3_CFS_baseline) + as.factor(m3_adl_baseline) + as.factor(m3_CFS_TV) + as.factor(musc_relax), 
                    data=dta_art0, family=binomial(), weights=freqwt)
   
   # Store predicted probabilities of artificial censoring for strategy 0
@@ -880,12 +880,12 @@ d_fun_getplrwt = function(dta_outc, ...) {
   # Same structure as above, fit within assign = 1 clones during grace period
   d_glm_art1 = glm(artificial_cens ~ poly(t_intrv, 2, raw=T) + as.factor(hkrtrace) + as.factor(hksex) + as.factor(calendar_year) + as.factor(pain) + 
                      as.factor(Prescriber_Type1) + gagne_combined_wt + as.factor(Thia_Thia_Like_Diu) + as.factor(Anti_Dep_SSRI) + as.factor(Anti_Dep_SNRI) + 
-                     as.factor(Anti_Dep_TCA) + as.factor(Benzodiazepines) + as.factor (opioid_final) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
+                     as.factor(Anti_Dep_TCA) + as.factor(Benzodiazepines) + as.factor (analgesics) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
                      as.factor(ANTIPSYCHOTICS) + as.factor(antiepileptics) + as.factor(Dihydropyridine_CCB) + as.factor(Non_Dihydropyridine_CCB) + pos_nursing1+ 
                      as.factor(pain_fibro) + as.factor(epilep) + as.factor(adrd_final) + as.factor(Anxi_final) + as.factor(dip_bip_final) + as.factor(dib_mel_final)+
                      as.factor(sizecat4) + as.factor(profit) + as.factor(hosp_category) + as.factor(oupt_category) + as.factor(ER_category) + as.factor(drug_cnt_category)+
-                     as.factor(age_category1) + as.factor(Pregabalin) + as.factor(dose_category_baseline)+ as.factor(Avg_dose_category_TV) + 
-                     as.factor(m3_CFS_baseline) + as.factor(m3_adl_baseline) + as.factor(m3_cfs_TV) + as.factor(musc_relax), 
+                     as.factor(age_category1) + as.factor(Pregabalin) + as.factor(dose_category_baseline)+ as.factor(dose_category_TV) + 
+                     as.factor(m3_CFS_baseline) + as.factor(m3_adl_baseline) + as.factor(m3_CFS_TV) + as.factor(musc_relax), 
                    data=dta_art1, family=binomial(), weights=freqwt)
   
   # Store predicted probabilities of artificial censoring for strategy 1
@@ -957,12 +957,12 @@ d_fun_getplrwt = function(dta_outc, ...) {
   #   weights = freqwt applies cluster-level Poisson bootstrap resampling.
   d_glm_donh0 = glm(DONH_cens ~ poly(t_intrv, 2, raw=T) + as.factor(hkrtrace) + as.factor(hksex) + as.factor(calendar_year) + as.factor(pain) +
                       as.factor(Prescriber_Type1) + gagne_combined_wt + as.factor(Thia_Thia_Like_Diu) + as.factor(Anti_Dep_SSRI) + as.factor(Anti_Dep_SNRI) + 
-                      as.factor(Anti_Dep_TCA) + as.factor(Benzodiazepines) + as.factor (opioid_final) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
+                      as.factor(Anti_Dep_TCA) + as.factor(Benzodiazepines) + as.factor (analgesics) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
                       as.factor(ANTIPSYCHOTICS) + as.factor(antiepileptics) + as.factor(Dihydropyridine_CCB) + as.factor(Non_Dihydropyridine_CCB) + pos_nursing1+ 
                       as.factor(pain_fibro) + as.factor(epilep) + as.factor(adrd_final) + as.factor(Anxi_final) + as.factor(dip_bip_final) + as.factor(dib_mel_final)+
                       as.factor(sizecat4) + as.factor(profit) + as.factor(hosp_category) + as.factor(oupt_category) + as.factor(ER_category) + as.factor(drug_cnt_category)+
-                      as.factor(age_category1) + as.factor(Pregabalin) + as.factor(dose_category_baseline)+ as.factor(Avg_dose_category_TV) + 
-                      as.factor(m3_CFS_baseline) + as.factor(m3_adl_baseline) + as.factor(m3_cfs_TV) + as.factor(musc_relax), 
+                      as.factor(age_category1) + as.factor(Pregabalin) + as.factor(dose_category_baseline)+ as.factor(dose_category_TV) + 
+                      as.factor(m3_CFS_baseline) + as.factor(m3_adl_baseline) + as.factor(m3_CFS_TV) + as.factor(musc_relax), 
                     data=dta_donh0, family=binomial(), weights=freqwt)
   
   # Store predicted probabilities of nursing home censoring for strategy 0:
@@ -972,12 +972,12 @@ d_fun_getplrwt = function(dta_outc, ...) {
   # Same structure as above, fit within assign = 1 clones
   d_glm_donh1 = glm(DONH_cens ~ poly(t_intrv, 2, raw=T) + as.factor(hkrtrace) + as.factor(hksex) + as.factor(calendar_year) + as.factor(pain) +  
                       as.factor(Prescriber_Type1) + gagne_combined_wt + as.factor(Thia_Thia_Like_Diu) + as.factor(Anti_Dep_SSRI) + as.factor(Anti_Dep_SNRI) + 
-                      as.factor(Anti_Dep_TCA) + as.factor(Benzodiazepines) + as.factor (opioid_final) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
+                      as.factor(Anti_Dep_TCA) + as.factor(Benzodiazepines) + as.factor (analgesics) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
                       as.factor(ANTIPSYCHOTICS) + as.factor(antiepileptics) + as.factor(Dihydropyridine_CCB) + as.factor(Non_Dihydropyridine_CCB) + pos_nursing1+ 
                       as.factor(pain_fibro) + as.factor(epilep) + as.factor(adrd_final) + as.factor(Anxi_final) + as.factor(dip_bip_final) + as.factor(dib_mel_final)+
                       as.factor(sizecat4) + as.factor(profit) + as.factor(hosp_category) + as.factor(oupt_category) + as.factor(ER_category) + as.factor(drug_cnt_category)+
-                      as.factor(age_category1) + as.factor(Pregabalin) + as.factor(dose_category_baseline)+ as.factor(Avg_dose_category_TV) + 
-                      as.factor(m3_CFS_baseline) + as.factor(m3_adl_baseline) + as.factor(m3_cfs_TV) + as.factor(musc_relax), 
+                      as.factor(age_category1) + as.factor(Pregabalin) + as.factor(dose_category_baseline)+ as.factor(dose_category_TV) + 
+                      as.factor(m3_CFS_baseline) + as.factor(m3_adl_baseline) + as.factor(m3_CFS_TV) + as.factor(musc_relax), 
                     data=dta_donh1, family=binomial(), weights=freqwt)
   
   # Store predicted probabilities of DONH censoring for strategy 1
