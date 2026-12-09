@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository contains code and data documentation supporting the analyses in "Potential gabapentinoid-loop diuretic prescribing cascades and health outcomes in older nursing home residents".
+This repository contains code and data documentation supporting the mortality outcome analyses in "Potential gabapentinoid-loop diuretic prescribing cascades and health outcomes in older nursing home residents".
 
 The study estimated the association between exposure to a potential loop diuretic prescribing cascade following gabapentinoid initiation and all-cause mortality among older nursing home residents. The analysis emulates a target trial using a clone–censor–weight (CCW) design and estimates uncertainty using bootstrap-based inference in R.
 
@@ -52,7 +52,7 @@ Generated inverse probability weights that account for 2 types of censoring:
 These weights allow estimation of outcome risks that approximate those expected under sustained adherence to each strategy.
 
 ### Outcome
-The primary outcome is all-cause mortality. Deaths are counted if they occur before censoring.
+The outcome in this example code is all-cause mortality. Deaths are counted if they occur before censoring.
 
 ### Statistical Inference
 Risk estimates and confidence intervals are obtained using percentile-based Poisson bootstrap resampling in R.
