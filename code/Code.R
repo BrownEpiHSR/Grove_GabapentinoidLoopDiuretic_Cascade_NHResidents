@@ -415,7 +415,7 @@ donh_cens_1 <- outcome_data %>%
 #   This model provides Pr(DONH_cens = 1 | covariates), which can be used to
 #   create IPCW for nursing home censoring (separately from artificial censoring weights).
 
-d_glm_wt3 = glm(DONH_cens ~ poly(t_intrv, 2, raw=T) +  + as.factor(hkrtrace) + as.factor(hksex) + as.factor(calendar_year) + as.factor(pain) + as.factor(Prescriber_Type1) 
+d_glm_wt3 = glm(DONH_cens ~ poly(t_intrv, 2, raw=T) + as.factor(hkrtrace) + as.factor(hksex) + as.factor(calendar_year) + as.factor(pain) + as.factor(Prescriber_Type1) 
                   + gagne_combined_wt + as.factor(Thia_Thia_Like_Diu) + as.factor(Anti_Dep_SSRI) + as.factor(Anti_Dep_SNRI) +  as.factor(Anti_Dep_TCA) +
                   as.factor(Benzodiazepines) + as.factor (analgesics) + as.factor(Potassium_spa_diu) + as.factor(Corti_glu) + 
                   as.factor(ANTIPSYCHOTICS) + as.factor(antiepileptics) + as.factor(Dihydropyridine_CCB) + as.factor(Non_Dihydropyridine_CCB) + pos_nursing1+ 
